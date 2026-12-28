@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="sage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Focus Timer</title>
+<meta name="theme-color" content="#f4f6f2">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="widget">
+  <header>
+    <h1>Focus</h1>
+    <button id="sync" class="pill" title="Sync now">On this device</button>
+    <nav>
+      <button data-open="dash">Stats</button>
+      <button data-open="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="setup">
+      <label>Mode <select id="mode"></select></label>
+      <label>Category <select id="category"></select></label>
+      <label class="wide">Task <input id="task" maxlength="200" placeholder="What are you working on?" autocomplete="off"></label>
+    </div>
+
+    <section class="face" aria-label="Timer">
+      <p id="phase" class="phase">Ready</p>
+      <div id="time" class="time" role="timer" aria-live="off">25:00</div>
+      <progress id="bar" max="1" value="0" aria-label="Phase progress"></progress>
+      <p id="info" class="info"></p>
+    </section>
+
+    <div class="during" id="during" hidden>
+      <button id="interrupt">Interrupted</button>
+      <button id="takebreak">Take a break</button>
+    </div>
+    <form id="reasonForm" class="inline" hidden>
+      <label class="sr-only" for="reason">Reason for interruption (optional)</label>
+      <input id="reason" placeholder="Reason (optional)" maxlength="100" autocomplete="off">
+      <button>Add</button>
+      <button type="button" id="reasonClose">Skip</button>
+    </form>
+
+    <form id="review" class="card" hidden>
+      <fieldset>
+        <legend id="reviewTitle">How focused were you?</legend>
+        <div class="rating" id="rating"></div>
+      </fieldset>
+      <label>Notes <textarea id="notes" rows="2" maxlength="1000"></textarea></label>
+      <div class="row"><button class="primary">Save</button><button type="button" id="reviewSkip">Skip</button></div>
+    </form>
+
+    <div class="controls">
+      <button id="main" class="primary">Start</button>
+      <div class="row">
+        <button id="skip">Skip</button>
+        <button id="stop">Stop</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+  </main>
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+  <p id="announce" class="sr-only" aria-live="assertive"></p>
+</div>
+
+<dialog id="dash" aria-labelledby="dashTitle">
+  <div class="head"><h2 id="dashTitle">Stats</h2><button data-close>Close</button></div>
+  <p id="dashSource" class="info"></p>
+  <div class="row"><button id="tabToday" aria-pressed="true">Today</button><button id="tabWeek" aria-pressed="false">This week</button></div>
+  <div id="dashBody"></div>
+</dialog>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <div class="head"><h2 id="setTitle">Settings</h2><button data-close>Close</button></div>
+
+  <h3>Durations</h3>
+  <label>Edit mode <select id="editMode"></select></label>
+  <div id="durations" class="grid"></div>
+
+  <h3>Behaviour</h3>
+  <label class="check"><input type="checkbox" id="auto"> Auto-start next phase</label>
+  <label class="check"><input type="checkbox" id="wake"> Keep screen awake while running</label>
+  <label class="check"><input type="checkbox" id="sound"> Sound</label>
+  <label class="check"><input type="checkbox" id="vibrate"> Vibration (Android)</label>
+  <label class="check"><input type="checkbox" id="notify"> Notifications</label>
+  <button id="test">Test alert</button>
+
+  <h3>Look</h3>
+  <label>Theme <select id="theme"></select></label>
+  <label>Light or dark <select id="scheme">
+    <option value="system">Follow device</option><option value="light">Light</option><option value="dark">Dark</option>
+  </select></label>
+
+  <h3>Categories</h3>
+  <label>One per line <textarea id="categories" rows="4"></textarea></label>
+
+  <h3>Google Sheets sync</h3>
+  <label>Web app URL (ends in /exec) <input id="url" type="url" autocomplete="off" spellcheck="false"></label>
+  <label>Secret key <input id="key" type="password" autocomplete="off"></label>
+  <label>Device name <input id="device" maxlength="40"></label>
+  <div class="row"><button id="connect">Test and sync</button></div>
+  <p id="connectMsg" class="info" role="status"></p>
+
+  <h3>Keyboard</h3>
+  <p class="info">Space start/pause · S skip · X stop · R reset · I interrupted · B break</p>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
