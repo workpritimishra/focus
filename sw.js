@@ -1,7 +1,7 @@
 // Change VERSION whenever you edit any app file, so installed apps pick it up.
-const VERSION = 'focus-v1';
-const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'js/app.js', 'js/engine.js',
-  'js/data.js', 'js/sync.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
+const VERSION = 'focus-v2';
+const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'app.js', 'engine.js',
+  'data.js', 'sync.js', 'icon-192.png', 'icon-512.png', 'maskable-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION)

@@ -84,7 +84,7 @@ async function ring(title, body) {
   if (settings.notify && globalThis.Notification?.permission === 'granted') {
     try {
       const reg = await navigator.serviceWorker.ready;
-      await reg.showNotification(title, { body, tag: 'focus-phase', renotify: true, icon: 'icons/icon-192.png' });
+      await reg.showNotification(title, { body, tag: 'focus-phase', renotify: true, icon: 'icon-192.png' });
     } catch { /* notification unavailable */ }
   }
 }

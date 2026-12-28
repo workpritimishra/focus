@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f4f6f2">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -110,6 +110,6 @@
   <p class="info">Space start/pause · S skip · X stop · R reset · I interrupted · B break</p>
 </dialog>
 
-<script type="module" src="js/app.js"></script>
+<script type="module" src="app.js" onerror="document.getElementById('toast').textContent='App files are missing. Upload every file from the app folder to GitHub, then reload.'"></script>
 </body>
 </html>
